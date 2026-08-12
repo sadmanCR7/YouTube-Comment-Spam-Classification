@@ -8,7 +8,7 @@
 ## 📌 Project Overview
 This project focuses on Natural Language Processing (NLP) and Machine Learning to automatically classify YouTube comments as either **Spam** (promotional links, sub-for-sub requests, scams) or **Ham** (legitimate, normal user comments). 
 
-The dataset used contains comments from the popular music video *"Shakira - Waka Waka (This Time for Africa)"*. The goal is to build, train, and compare three different classification models:
+The dataset used contains comments from the popular music video *"Shakira - Waka Waka (This Time for Africa)"*. The dataset is collected from: (https://archive-beta.ics.uci.edu/dataset/380/youtube+spam+collection) The goal is to build, train, and compare three different classification models:
 1. **Logistic Regression** (Traditional ML)
 2. **XGBoost** (Advanced Ensemble ML)
 3. **LSTM** (Deep Learning via PyTorch)
