@@ -21,6 +21,22 @@ Before training the models, we performed EDA to understand the dataset's charact
 * **Comment Lengths:** We discovered that Spam comments tend to have a significantly higher character count due to the inclusion of URLs, promotional text, and repetitive phrasing, whereas Ham comments are usually short phrases (e.g., "Love this song!").
 
 ---
+## 🧹 Data Preprocessing & Feature Engineering
+Raw text data cannot be fed directly into machine learning models. We built a robust preprocessing pipeline to clean and transform the text:
+
+### 1. Text Cleaning
+* **Lowercasing:** Converted all text to lowercase to treat "Spam" and "spam" as the same word.
+* **HTML Tag Removal:** Stripped out web artifacts like `<br />` and `<a href="...">`.
+* **URL Removal:** Replaced all web links with blank spaces (a major indicator of spam).
+* **Special Character Removal:** Removed numbers and punctuation, keeping only alphabetic characters.
+* **Stopword Removal:** Used the `NLTK` library to remove common English words (e.g., "the", "and", "is") that do not carry predictive meaning.
+
+### 2. Feature Extraction (Text to Numbers)
+Since models require numerical input, we used two different techniques depending on the model architecture:
+* **TF-IDF (Term Frequency-Inverse Document Frequency):** Used for *Logistic Regression* and *XGBoost*. It converts text into a matrix of numbers based on how important a word is to a specific comment relative to the entire dataset.
+* **Tokenization & Padding:** Used for the *LSTM* model. We mapped each word to a unique integer (token) and padded/truncated all comments to a uniform length of 50 words to feed into the neural network's embedding layer.
+
+---
 
 ## 📈 Comparative Analysis of Models
 We evaluated the models using **Classification Reports (Precision, Recall, F1-Score)**, **Confusion Matrices**, and **ROC-AUC Curves**.
