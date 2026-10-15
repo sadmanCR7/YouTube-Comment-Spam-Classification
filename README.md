@@ -61,8 +61,8 @@ Make sure you have **Python** installed on your computer. You can download it fr
 ### 2. Clone the Repository
 Open your terminal (Command Prompt or PowerShell on Windows, Terminal on Mac/Linux) and run:
 ```bash
-git clone https://github.com/YOUR-USERNAME/YOUR-REPO-NAME.git
-cd YOUR-REPO-NAME
+git clone https://github.com/sadmanCR7/Youtube-Comment-Spam-Classification.git
+cd Youtube-Comment-Spam-Classification
 
 3. Create a Virtual Environment (Highly Recommended)
 
